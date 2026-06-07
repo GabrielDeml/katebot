@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0f17">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="apple-touch-icon" href="/static/icons/icon.svg">
+<title>Katebot — Head</title>
+</head>
+<body class="head">
+  <video id="remote" autoplay playsinline></video>
+  <video id="self" class="selfview" autoplay playsinline muted></video>
+  <div id="status" class="status">idle</div>
+
+  <div id="startScreen" class="start-screen">
+    <div class="start-card">
+      <h1>🤖 Katebot Head</h1>
+      <p>Mount this phone on the robot. Tap start, then leave the screen on.
+         The driver's face and voice will appear here.</p>
+      <button id="start" class="big-btn">Start head</button>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/head.js"></script>
+</body>
+</html>

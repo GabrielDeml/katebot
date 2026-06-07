@@ -1,0 +1,173 @@
+:root {
+  --bg: #0b0f17;
+  --panel: rgba(18, 24, 38, 0.82);
+  --accent: #4f9dff;
+  --accent-2: #2bd576;
+  --text: #eaf0fb;
+  --muted: #9fb0cc;
+  --danger: #ff5d5d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Fullscreen remote video (robot view on driver / driver face on head) */
+#remote {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Small self-view in a corner */
+.selfview {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 28vw;
+  max-width: 180px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+  background: #111;
+}
+body.head .selfview { width: 22vw; max-width: 140px; opacity: 0.85; }
+
+/* Status pill */
+.status {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+}
+.status[data-state="connected"] { color: var(--accent-2); }
+.status[data-state="failed"], .status[data-state="full"] { color: var(--danger); }
+
+/* Driver HUD top row groups status + battery */
+.hud-top { position: fixed; inset: 0 auto auto 0; z-index: 6; }
+.battery {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(8px);
+}
+.battery.low { color: var(--danger); }
+
+/* Driver controls (joystick + buttons) */
+.controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 max(18px, env(safe-area-inset-left)) 0 max(18px, env(safe-area-inset-right));
+  pointer-events: none;
+}
+.controls > * { pointer-events: auto; }
+
+.joystick {
+  position: relative;
+  width: 38vw;
+  max-width: 200px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(79,157,255,0.18), rgba(18,24,38,0.55));
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  touch-action: none;
+  backdrop-filter: blur(6px);
+}
+.joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  height: 38%;
+  margin: -19% 0 0 -19%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: transform 0.05s linear;
+}
+
+.buttons { display: flex; flex-direction: column; gap: 14px; }
+.ctrl-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  font-size: 24px;
+  background: var(--panel);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.ctrl-btn:active { transform: scale(0.94); }
+.ctrl-btn.off { background: rgba(255, 93, 93, 0.3); }
+
+/* Start / connect overlay */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 30%, #16203a, #0b0f17 70%);
+}
+.start-screen.hidden { display: none; }
+.start-card {
+  max-width: 420px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.start-card h1 { margin: 0 0 10px; font-size: 28px; }
+.start-card p { margin: 0 0 24px; color: var(--muted); line-height: 1.5; }
+.big-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 14px;
+  color: #04101f;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.big-btn:disabled { opacity: 0.6; }
+.big-btn:active { transform: scale(0.98); }

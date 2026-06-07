@@ -1,0 +1,21 @@
+[Unit]
+Description=Katebot telepresence robot backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=gabe
+WorkingDirectory=/home/gabe/katebot/server
+# Optional env file (TURN creds, tuning). The "-" means "ok if missing".
+EnvironmentFile=-/home/gabe/katebot/deploy/katebot.env
+ExecStart=/home/gabe/katebot/.venv/bin/python -m katebot.app
+Restart=always
+RestartSec=2
+# systemd watchdog: app pings WATCHDOG=1; a hung event loop gets restarted.
+WatchdogSec=10
+TimeoutStopSec=8
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

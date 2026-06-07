@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16203a"/>
+      <stop offset="1" stop-color="#0b0f17"/>
+    </linearGradient>
+  </defs>
+  <!-- full-bleed background for maskable safe zone -->
+  <rect width="512" height="512" fill="url(#bgm)"/>
+  <!-- content kept within the central ~70% safe area -->
+  <line x1="256" y1="150" x2="256" y2="188" stroke="#4f9dff" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="256" cy="145" r="12" fill="#2bd576"/>
+  <rect x="166" y="194" width="180" height="150" rx="32" fill="#1b2742" stroke="#4f9dff" stroke-width="7"/>
+  <circle cx="216" cy="262" r="22" fill="#4f9dff"/>
+  <circle cx="296" cy="262" r="22" fill="#4f9dff"/>
+  <circle cx="216" cy="262" r="8" fill="#eaf0fb"/>
+  <circle cx="296" cy="262" r="8" fill="#eaf0fb"/>
+  <rect x="216" y="306" width="80" height="14" rx="7" fill="#2bd576"/>
+</svg>

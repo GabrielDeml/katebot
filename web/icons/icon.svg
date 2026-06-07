@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16203a"/>
+      <stop offset="1" stop-color="#0b0f17"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- antenna -->
+  <line x1="256" y1="92" x2="256" y2="140" stroke="#4f9dff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="256" cy="86" r="14" fill="#2bd576"/>
+  <!-- head -->
+  <rect x="136" y="148" width="240" height="200" rx="40" fill="#1b2742" stroke="#4f9dff" stroke-width="8"/>
+  <!-- eyes -->
+  <circle cx="206" cy="236" r="28" fill="#4f9dff"/>
+  <circle cx="306" cy="236" r="28" fill="#4f9dff"/>
+  <circle cx="206" cy="236" r="10" fill="#eaf0fb"/>
+  <circle cx="306" cy="236" r="10" fill="#eaf0fb"/>
+  <!-- mouth -->
+  <rect x="196" y="292" width="120" height="18" rx="9" fill="#2bd576"/>
+  <!-- wheels -->
+  <rect x="150" y="360" width="80" height="44" rx="22" fill="#2b3a5e"/>
+  <rect x="282" y="360" width="80" height="44" rx="22" fill="#2b3a5e"/>
+</svg>

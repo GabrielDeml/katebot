@@ -1,0 +1,15 @@
+{
+  "name": "Katebot",
+  "short_name": "Katebot",
+  "description": "Drive and talk through the Katebot telepresence robot.",
+  "start_url": "/drive",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    { "src": "/static/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/static/icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
